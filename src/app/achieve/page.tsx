@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import {
-  Activity, ArrowRight, BookOpen, CalendarDays, Check, CheckCircle2, ChevronDown,
+  Activity, ArrowRight, BookOpen, CalendarDays, Check, CheckCircle2,
   Clock3, Flame, GraduationCap, Plus, Sparkles, Target,
   Timer, Trophy, X,
 } from "lucide-react";
