@@ -9,6 +9,7 @@ import {
   GraduationCap,
   LayoutDashboard,
   Settings,
+  Target,
   Timer,
   Menu,
   X,
@@ -21,6 +22,7 @@ const navigation = [
   { label: "과제 관리", href: "/tasks", icon: CheckSquare },
   { label: "집중 모드", href: "/focus", icon: Timer },
   { label: "학습 통계", href: "/analytics", icon: BarChart3 },
+  { label: "STUDY ACHIEVE", href: "/achieve", icon: Target },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
