@@ -36,3 +36,13 @@ button, a, input, select { touch-action: manipulation; }
   .icon-button { width:38px; height:38px; display:grid; place-items:center; border:0; border-radius:10px; background:#f1f4fa; color:#40557f; }
   #today-tasks, #weekly-progress, #upcoming-schedule, #focus-timer { scroll-margin-top:72px; }
 }
+
+.settings-panel { max-width:760px; }
+.settings-panel .panel-heading h3 { display:flex; align-items:center; gap:8px; }
+.settings-description { margin:20px 0; color:#788397; font-size:12px; line-height:1.8; }
+.settings-action { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-top:16px; border-top:1px solid #edf0f5; }
+.settings-action strong,.settings-action small { display:block; }
+.settings-action strong { font-size:12px; }
+.settings-action small { margin-top:5px; color:#929cad; font-size:10px; }
+.settings-success { margin:14px 0 0; color:#2c9875; font-size:11px; line-height:1.6; }
+@media(max-width:520px) { .settings-action { align-items:flex-start; flex-direction:column; } .settings-action .button { width:100%; justify-content:center; } }
