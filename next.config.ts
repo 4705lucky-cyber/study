@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
     ? {
         output: "export",
         basePath: "/study",
+        trailingSlash: true,
         assetPrefix: "/study/",
         images: { unoptimized: true },
       }
