@@ -3,14 +3,14 @@
   "short_name": "ACHIEVE",
   "description": "나의 공부 계획과 성취를 관리하는 학습 플래너",
   "lang": "ko-KR",
-  "start_url": "/achieve",
-  "scope": "/",
+  "start_url": "./achieve/",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f5f7fb",
   "theme_color": "#263b70",
   "icons": [
     {
-      "src": "/achieve-icon.svg",
+      "src": "./achieve-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
