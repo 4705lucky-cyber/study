@@ -204,7 +204,7 @@ export default function HomePage() {
           <button className="add-task-button" onClick={openAddTask} type="button"><Plus size={16} />새로운 할 일 추가</button>
         </article>
 
-        <article className="panel weekly-panel">
+        <article className="panel weekly-panel" id="weekly-progress">
           <div className="panel-heading">
             <div><h3>이번 주 학습 시간</h3><p>하루하루 쌓이는 나의 집중 기록</p></div>
             <button className="period-button" onClick={() => setShowPreviousWeek((value) => !value)} type="button" aria-pressed={showPreviousWeek}>
@@ -225,13 +225,13 @@ export default function HomePage() {
       </section>
 
       <section className="bottom-grid">
-        <article className="panel schedule-panel">
+        <article className="panel schedule-panel" id="upcoming-schedule">
           <div className="panel-heading"><div><h3>다가오는 일정</h3><p>놓치지 말아야 할 중요한 일정</p></div><CalendarDays size={19} className="muted-icon" /></div>
           <div className="schedule-item"><div className="date-chip"><b>25</b><span>11월</span></div><div><strong>영어 단어 테스트</strong><span>오전 10:00 · 영어</span></div><span className="event-dot blue-dot" /></div>
           <div className="schedule-item"><div className="date-chip"><b>27</b><span>11월</span></div><div><strong>수학 과제 제출</strong><span>오후 11:59 · 수학</span></div><span className="event-dot orange-dot" /></div>
           <button className="add-task-button" onClick={openAddTask} type="button"><Plus size={16} />일정 추가하기</button>
         </article>
-        <article className="focus-card">
+        <article className="focus-card" id="focus-timer">
           <div className="focus-card-top"><span><Clock3 size={15} /> FOCUS TIME</span><span className="live-dot" /></div>
           <h3>집중할 준비가<br />되었나요?</h3>
           <p>{timerRunning ? "집중 중이에요. 조금만 더 힘내요!" : "짧은 집중부터 시작해 보세요."}</p>
