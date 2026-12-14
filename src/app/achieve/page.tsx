@@ -132,7 +132,7 @@ export default function StudyAchievePage() {
   return (
     <main className="achieve-root">
       <aside className="achieve-sidebar">
-        <a className="achieve-brand" href="/achieve"><span className="brand-symbol"><GraduationCap size={22} /></span><span>STUDY <b>ACHIEVE</b></span></a>
+        <a className="achieve-brand" href="/study/achieve/"><span className="brand-symbol"><GraduationCap size={22} /></span><span>STUDY <b>ACHIEVE</b></span></a>
         <div className="side-caption">MY WORKSPACE</div>
         {["오늘", "공부 계획", "성적 관리"].map((tab) => (
           <button key={tab} onClick={() => setActiveTab(tab)} className={"side-link " + (activeTab === tab ? "selected" : "")}>
