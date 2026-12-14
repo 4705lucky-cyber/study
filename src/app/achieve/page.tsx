@@ -57,6 +57,17 @@ export default function StudyAchievePage() {
 
   const loadTasks = useCallback(async (uid?: string) => {
     if (uid && supabase) {
+      const [noteResult, gradeResult] = await Promise.all([
+        supabase.from("study_notes").select("content").eq("user_id", uid).eq("note_date", todayKey()).maybeSingle(),
+        supabase.from("study_grades").select("subject, score").eq("user_id", uid),
+      ]);
+      if (!noteResult.error && noteResult.data) setNote(noteResult.data.content);
+      if (!gradeResult.error && gradeResult.data?.length) {
+        setGrades(["국어", "수학", "영어", "과학", "사회"].map((subject) => {
+          const row = gradeResult.data.find((item) => item.subject === subject);
+          return { subject, score: row ? String(row.score) : "" };
+        }));
+      }
       const { data, error } = await supabase.from("study_tasks").select("id, subject, title, minutes, completed").eq("user_id", uid).eq("task_date", todayKey()).order("created_at");
       if (!error && data && data.length) {
         setTasks(data.map((row) => ({ ...row, minutes: Number(row.minutes), completed: Boolean(row.completed) })));
@@ -168,9 +179,34 @@ export default function StudyAchievePage() {
     void loadTasks();
   }
 
-  function saveGrades(next: Grade[]) {
+  async function saveGrades(next: Grade[]) {
     setGrades(next);
     try { localStorage.setItem("study-achieve-grades", JSON.stringify(next)); } catch { /* Ignore unavailable storage. */ }
+    if (supabase && userEmail) {
+      const { data } = await supabase.auth.getUser();
+      if (data.user) {
+        const rows = next.filter((item) => item.score !== "" && gradeIsValid(Number(item.score))).map((item) => ({
+          user_id: data.user!.id, subject: item.subject, score: Number(item.score), updated_at: new Date().toISOString(),
+        }));
+        if (rows.length) {
+          const { error } = await supabase.from("study_grades").upsert(rows, { onConflict: "user_id,subject" });
+          if (error) setMessage("성적 저장에 실패했어요. Supabase 설정을 확인해 주세요.");
+        }
+      }
+    }
+  }
+
+  async function saveNote(value: string) {
+    setNote(value);
+    if (supabase && userEmail) {
+      const { data } = await supabase.auth.getUser();
+      if (data.user) {
+        const { error } = await supabase.from("study_notes").upsert({
+          user_id: data.user.id, note_date: todayKey(), content: value, updated_at: new Date().toISOString(),
+        }, { onConflict: "user_id,note_date" });
+        if (error) setMessage("메모 저장에 실패했어요. Supabase 설정을 확인해 주세요.");
+      }
+    }
   }
 
   useEffect(() => {
@@ -224,7 +260,7 @@ export default function StudyAchievePage() {
               </article>
               <article className="surface-card focus-card-achieve"><div className="section-title"><div><h3>집중 타이머</h3><p>25분 집중하고 잠깐 쉬어가요.</p></div><Timer size={19}/></div><div className="timer-display">{timerText}</div><div className="timer-subtitle">{timerRunning ? "집중하고 있어요. 잘하고 있어요!" : seconds === 0 ? "한 세션 완료! 수고했어요." : "나만의 집중 시간을 시작해 보세요."}</div><div className="timer-actions"><button className="primary-action" onClick={() => setTimerRunning(!timerRunning)}>{timerRunning ? "일시정지" : seconds === 0 ? "다시 시작" : "집중 시작"}</button><button className="reset-timer" onClick={() => { setTimerRunning(false); setSeconds(25 * 60); }}>초기화</button></div></article>
             </section>
-            <section className="surface-card note-card"><div className="section-title"><div><h3>오늘의 공부 메모</h3><p>배운 내용이나 내일 다시 볼 부분을 적어 보세요.</p></div><BookOpen size={18}/></div><textarea value={note} onChange={(event) => setNote(event.target.value)} placeholder="오늘 새롭게 알게 된 내용은 무엇인가요?"/></section>
+            <section className="surface-card note-card"><div className="section-title"><div><h3>오늘의 공부 메모</h3><p>배운 내용이나 내일 다시 볼 부분을 적어 보세요.</p></div><BookOpen size={18}/></div><textarea value={note} onChange={(event) => void saveNote(event.target.value)} placeholder="오늘 새롭게 알게 된 내용은 무엇인가요?"/></section>
           </> : <section className="surface-card grades-card"><div className="section-title"><div><h3>과목별 성적 기록</h3><p>시험 점수를 입력하고 평균 80점 목표에 얼마나 가까워졌는지 확인해요.</p></div><Trophy size={20}/></div><div className="grade-list">{grades.map((grade) => <label className="grade-row" key={grade.subject}><span>{grade.subject}</span><input type="number" min="0" max="100" value={grade.score} placeholder="점수" onChange={(event) => saveGrades(grades.map((item) => item.subject === grade.subject ? { ...item, score: event.target.value } : item))}/><small>점</small></label>)}</div><div className="average-box"><span>입력한 과목 평균</span><strong>{average === null ? "아직 점수가 없어요" : average + "점"}</strong><p>{average === null ? "시험 점수를 입력해 보세요." : average >= 80 ? "목표 평균 80점을 달성했어요!" : "80점까지 " + (80 - average) + "점 더 올려 봐요."}</p></div></section>}
 
           <footer className="achieve-footer"><span>STUDY ACHIEVE</span><span>오늘의 작은 성취가 내일의 실력이 됩니다.</span></footer>
