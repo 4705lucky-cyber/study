@@ -1,26 +1,20 @@
 # STUDY ACHIEVE
 
-A responsive study planner route inside the existing STUDY repository.
+A personal study planner at `/achieve` inside the existing STUDY repository.
 
-## Included
-- Premium responsive dashboard at `/achieve`
-- Daily study checklist with custom task creation
-- Focus timer (25-minute session)
+## Features
+- Responsive premium study dashboard
+- Daily checklist with custom study tasks
+- 25-minute focus timer
 - Subject grade tracker and average calculation
-- Guest mode with browser-local persistence
-- Supabase email/password authentication and cloud task storage when configured
+- Daily study notes
+- Automatic browser-only persistence with `localStorage`
 - PWA manifest for adding the web app to a mobile home screen
 
-## Supabase setup
-1. Create a Supabase project.
-2. Run `supabase/study-achieve-schema.sql` in the Supabase SQL Editor.
-3. Add these environment variables to your local `.env.local` and deployment environment:
-   - `NEXT_PUBLIC_SUPABASE_URL`
-   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-4. Enable Email authentication in Supabase Auth settings.
-5. Deploy the updated app. Open `/achieve`.
+## Personal storage
+No account, login, Supabase project, API key, or cloud database is required. Tasks and notes are stored by date in the current browser. Grades are stored in the current browser as well.
 
-Without Supabase variables, the app remains usable in guest mode and saves the checklist and notes in the current browser. Cloud login and cross-device sync require the setup above.
+Data stays in the same browser profile on the same device. It does not sync across devices or browsers. Clearing browser site data can erase saved records, so export/backup functionality may be added later.
 
 ## Mobile
-The route is responsive and has a PWA manifest. It can be added to the home screen from a supported mobile browser. This is an installable web app, not a native iOS/Android store package.
+The route is responsive and includes a web app manifest. It can be added to the home screen from a supported mobile browser. This is an installable web app, not a native iOS/Android store package.
