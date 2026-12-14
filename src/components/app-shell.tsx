@@ -18,10 +18,10 @@ import { useState } from "react";
 
 const navigation = [
   { label: "대시보드", href: "/", icon: LayoutDashboard },
-  { label: "캘린더", href: "/calendar", icon: CalendarDays },
-  { label: "과제 관리", href: "/tasks", icon: CheckSquare },
-  { label: "집중 모드", href: "/focus", icon: Timer },
-  { label: "학습 통계", href: "/analytics", icon: BarChart3 },
+  { label: "캘린더", href: "/#upcoming-schedule", icon: CalendarDays },
+  { label: "과제 관리", href: "/#today-tasks", icon: CheckSquare },
+  { label: "집중 모드", href: "/#focus-timer", icon: Timer },
+  { label: "학습 통계", href: "/#weekly-progress", icon: BarChart3 },
   { label: "STUDY ACHIEVE", href: "/achieve", icon: Target },
 ];
 
@@ -39,7 +39,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="sidebar-label">WORKSPACE</div>
         <nav className="sidebar-nav" aria-label="주 메뉴">
           {navigation.map(({ label, href, icon: Icon }) => {
-            const active = pathname === href;
+            const active = href === "/" ? pathname === "/" : href === "/achieve" && pathname === "/achieve";
             return (
               <Link key={href} href={href} className={`nav-link ${active ? "active" : ""}`}>
                 <Icon size={18} strokeWidth={1.8} />
@@ -49,7 +49,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           })}
         </nav>
         <div className="sidebar-bottom">
-          <Link href="/settings" className={`nav-link ${pathname === "/settings" ? "active" : ""}`}>
+          <Link href="/settings" className="nav-link">
             <Settings size={18} strokeWidth={1.8} />
             <span>설정</span>
           </Link>
