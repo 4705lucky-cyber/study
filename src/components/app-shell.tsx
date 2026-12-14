@@ -9,6 +9,7 @@ import {
   GraduationCap,
   LayoutDashboard,
   Settings,
+  Target,
   Timer,
   Menu,
   X,
