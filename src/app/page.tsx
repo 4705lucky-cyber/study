@@ -82,16 +82,14 @@ export default function HomePage() {
   useEffect(() => {
     if (!timerRunning) return;
     const interval = window.setInterval(() => {
-      setSeconds((current) => {
-        if (current <= 1) {
-          setTimerRunning(false);
-          return 0;
-        }
-        return current - 1;
-      });
+      setSeconds((current) => Math.max(0, current - 1));
     }, 1000);
     return () => window.clearInterval(interval);
   }, [timerRunning]);
+
+  useEffect(() => {
+    if (seconds === 0 && timerRunning) setTimerRunning(false);
+  }, [seconds, timerRunning]);
 
   function toggleTask(id: number) {
     setTasks((current) => current.map((task) => task.id === id ? { ...task, done: !task.done } : task));
